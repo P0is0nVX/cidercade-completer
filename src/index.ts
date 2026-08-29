@@ -127,11 +127,7 @@ async function main() {
 
   await Bun.sleep(TASK_COMPLETION_DELAY_MS);
 
-  const lootBoxes = await runTask("Loot boxes", () =>
-    redeemAllLootBoxes(() =>
-      postEndUsers<LootBoxRewardResponse>(LOOT_BOX_PATH),
-    ),
-  );
+  const lootBoxes = await runTask("Loot boxes", () => []);
 
   try {
     await postRunSummary(wotd, candyBlast, lootBoxes);
